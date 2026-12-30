@@ -1,6 +1,6 @@
 /* Washer Dishwasher Card – washing machine, dryer or dishwasher as a live drawing with programme and time left.
    All Home Assistant languages, follows the user's language.  MIT License – see LICENSE */
-const WDC_VERSION = '1.0.0';
+const WDC_VERSION = '1.1.0';
 // English and German are built in. All other languages of Home Assistant are in washer-dishwasher-card-lang.js (made from translations/*.json) and are loaded when needed.
 const WDC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const WDC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -290,6 +290,6 @@ class WasherDishwasherCard extends HTMLElement {
 }
 if (!customElements.get('washer-dishwasher-card')) customElements.define('washer-dishwasher-card', WasherDishwasherCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'washer-dishwasher-card')) window.customCards.push({ type: 'washer-dishwasher-card', name: 'Washer Dishwasher Card', description: 'Washing machine, dryer or dishwasher as a live drawing with programme and time left', preview: true, documentationURL: 'https://github.com/matthiasnattke/washer-dishwasher-card' });
+if (!window.customCards.some((c) => c.type === 'washer-dishwasher-card')) window.customCards.push({ type: 'washer-dishwasher-card', name: 'Washer Dishwasher Card', description: 'Washing machine, dryer or dishwasher as a live drawing with programme and time left', preview: true, documentationURL: 'https://github.com/matthiasnattke/washer-dishwasher-card', getEntitySuggestion: (h, id) => (wdcIs(h, id) ? { config: { type: 'custom:washer-dishwasher-card', entity: id } } : null) });
 console.info(`%c WASHER-DISHWASHER-CARD %c ${WDC_VERSION} `, 'color:#fff;background:#2b7fb8;font-weight:700', 'color:#2b7fb8;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) WDC_LANG(el.hass); }
