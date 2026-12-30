@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matthiasnattke/washer-dishwasher-card/main/images/icon.png" alt="" width="96" height="96">
+</p>
+
 # Washer Dishwasher Card
 
 <p align="center">
